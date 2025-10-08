@@ -17,7 +17,7 @@ def send_msg(text):
                  params={"chat_id": CHAT_ID, "text": text})
 
 last_level = None
-while True:
+for _ in range(5):
     price = get_btc_price()
     if price:
         level = math.floor(price / STEP) * STEP
