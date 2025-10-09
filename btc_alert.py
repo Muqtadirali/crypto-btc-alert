@@ -1,9 +1,9 @@
 import requests, time, math, os
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-CHAT_ID = "-1003161619696"  # tera channel ID
-STEP = 100  # har 100$ move par message
-SLEEP = 20  # har 20 second me check
+CHAT_ID = "-1003161619696"
+STEP = 100
+SLEEP = 60  # har 60 sec me check
 
 def get_btc_price():
     try:
@@ -13,11 +13,14 @@ def get_btc_price():
         return None
 
 def send_msg(text):
-    requests.get(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                 params={"chat_id": CHAT_ID, "text": text})
+    try:
+        requests.get(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                     params={"chat_id": CHAT_ID, "text": text})
+    except:
+        pass
 
 last_level = None
-for _ in range(5):
+for i in range(10):  # har run me 10 baar check karega
     price = get_btc_price()
     if price:
         level = math.floor(price / STEP) * STEP
